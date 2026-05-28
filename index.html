@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
- 
+
+  <title>Happy Birthday Keerthana 🎂</title>
+
   <!-- Google Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
+
     *{
       margin:0;
       padding:0;
@@ -15,30 +18,31 @@
     }
 
     body{
-      font-family:'Poppins', sans-serif;
-      min-height:100vh;
+      font-family:'Poppins',sans-serif;
       overflow:hidden;
-      background: linear-gradient(135deg,#ff4e91,#ff85a2,#ffc2d1);
+      min-height:100vh;
+      background:linear-gradient(135deg,#ff4e91,#ff85a2,#ffc2d1);
       display:flex;
       justify-content:center;
       align-items:center;
       position:relative;
-      padding:20px;
+      padding:15px;
     }
 
-    /* Floating Glow Background */
+    /* Animated Background Glow */
+
     .bg-circle{
       position:absolute;
       border-radius:50%;
-      filter:blur(80px);
-      opacity:0.4;
-      animation: float 8s infinite alternate ease-in-out;
+      filter:blur(90px);
+      opacity:0.35;
+      animation:float 8s infinite alternate ease-in-out;
     }
 
     .circle1{
-      width:300px;
-      height:300px;
-      background:#ffffff;
+      width:320px;
+      height:320px;
+      background:white;
       top:-100px;
       left:-100px;
     }
@@ -54,31 +58,87 @@
 
     @keyframes float{
       from{
-        transform:translateY(0px) translateX(0px);
+        transform:translate(0,0);
       }
       to{
-        transform:translateY(30px) translateX(20px);
+        transform:translate(30px,25px);
       }
     }
+
+    /* Main Card */
 
     .container{
       width:100%;
       max-width:850px;
       padding:40px 25px;
-      text-align:center;
       border-radius:30px;
       background:rgba(255,255,255,0.12);
-      backdrop-filter:blur(14px);
+      backdrop-filter:blur(15px);
       box-shadow:0 10px 40px rgba(0,0,0,0.2);
-      z-index:2;
+      text-align:center;
+      z-index:5;
       position:relative;
       overflow:hidden;
     }
 
+    /* Countdown */
+
+    #countdown-section h1{
+      color:white;
+      font-size:clamp(2rem,5vw,4rem);
+      margin-bottom:20px;
+      text-shadow:0 0 20px rgba(255,255,255,0.4);
+    }
+
+    .countdown{
+      display:flex;
+      justify-content:center;
+      gap:15px;
+      flex-wrap:wrap;
+      margin-top:30px;
+    }
+
+    .time-box{
+      width:130px;
+      padding:25px 10px;
+      border-radius:25px;
+      background:rgba(255,255,255,0.15);
+      box-shadow:0 5px 25px rgba(0,0,0,0.15);
+      color:white;
+    }
+
+    .time-box h2{
+      font-size:3rem;
+      margin-bottom:5px;
+    }
+
+    .time-box p{
+      font-size:1rem;
+      letter-spacing:1px;
+    }
+
+    /* Surprise Section */
+
+    #surprise{
+      display:none;
+      animation:fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:scale(0.9);
+      }
+      to{
+        opacity:1;
+        transform:scale(1);
+      }
+    }
+
     .cake{
-      font-size:80px;
+      font-size:90px;
+      margin-bottom:15px;
       animation:bounce 2s infinite;
-      margin-bottom:10px;
     }
 
     @keyframes bounce{
@@ -86,15 +146,14 @@
         transform:translateY(0);
       }
       50%{
-        transform:translateY(-12px);
+        transform:translateY(-15px);
       }
     }
 
-    h1{
+    #surprise h1{
       color:white;
-      font-size:clamp(2rem,5vw,4rem);
+      font-size:clamp(2.3rem,6vw,4.5rem);
       margin-bottom:10px;
-      font-weight:700;
       text-shadow:0 0 20px rgba(255,255,255,0.5);
     }
 
@@ -102,16 +161,14 @@
       color:white;
       font-size:clamp(1rem,2vw,1.5rem);
       margin-top:20px;
-      min-height:60px;
-      line-height:1.7;
-      font-weight:400;
+      min-height:70px;
+      line-height:1.8;
       padding:0 10px;
     }
 
     .cursor{
       display:inline-block;
-      color:white;
-      animation: blink 0.7s infinite;
+      animation:blink 0.7s infinite;
     }
 
     @keyframes blink{
@@ -137,12 +194,14 @@
     }
 
     /* Fireworks */
+
     .firework{
       position:absolute;
       width:6px;
       height:6px;
       border-radius:50%;
-      animation: explode 1s ease-out forwards;
+      animation:explode 1s ease-out forwards;
+      pointer-events:none;
     }
 
     @keyframes explode{
@@ -150,30 +209,35 @@
         transform:translate(0,0) scale(1);
         opacity:1;
       }
+
       100%{
         transform:
-          translate(
-            calc(var(--x) * 1px),
-            calc(var(--y) * 1px)
-          )
-          scale(0);
+        translate(
+          calc(var(--x) * 1px),
+          calc(var(--y) * 1px)
+        )
+        scale(0);
+
         opacity:0;
       }
     }
 
-    /* Floating Hearts */
+    /* Hearts */
+
     .heart{
       position:absolute;
       bottom:-20px;
       color:white;
-      animation: floatHeart linear forwards;
+      animation:floatHeart linear forwards;
       opacity:0.8;
+      pointer-events:none;
     }
 
     @keyframes floatHeart{
       from{
         transform:translateY(0) scale(0.8);
       }
+
       to{
         transform:translateY(-110vh) scale(1.5);
         opacity:0;
@@ -181,40 +245,64 @@
     }
 
     /* Responsive */
+
     @media(max-width:768px){
 
       .container{
         padding:30px 18px;
-        border-radius:25px;
+      }
+
+      .time-box{
+        width:100px;
+        padding:20px 8px;
+      }
+
+      .time-box h2{
+        font-size:2.2rem;
       }
 
       .cake{
-        font-size:65px;
-      }
-
-      .message-box{
-        padding:20px;
+        font-size:70px;
       }
     }
 
     @media(max-width:480px){
 
       body{
-        padding:12px;
+        padding:10px;
       }
 
       .container{
         padding:25px 15px;
       }
 
+      .countdown{
+        gap:10px;
+      }
+
+      .time-box{
+        width:80px;
+        padding:15px 5px;
+        border-radius:18px;
+      }
+
+      .time-box h2{
+        font-size:1.8rem;
+      }
+
+      .time-box p{
+        font-size:0.8rem;
+      }
+
       .cake{
-        font-size:55px;
+        font-size:60px;
       }
 
       .typing-text{
-        min-height:80px;
+        min-height:100px;
       }
     }
+
   </style>
 </head>
 
@@ -224,116 +312,183 @@
   <div class="bg-circle circle1"></div>
   <div class="bg-circle circle2"></div>
 
+  <!-- Background Music -->
+  <!-- Replace music.mp3 with your song -->
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mp3">
+  </audio>
+
   <div class="container">
 
-    <div class="cake">🎂</div>
+    <!-- Countdown -->
+    <div id="countdown-section">
 
-    <h1>Happy Birthday Keerthana 💖</h1>
+      <h1>
+        🎉 Countdown For Keerthana's Birthday 🎂
+      </h1>
 
-    <!-- Typing Animation -->
-    <div class="typing-text">
-      <span id="text"></span><span class="cursor">|</span>
+      <div class="countdown">
+
+        <div class="time-box">
+          <h2 id="days">00</h2>
+          <p>Days</p>
+        </div>
+
+        <div class="time-box">
+          <h2 id="hours">00</h2>
+          <p>Hours</p>
+        </div>
+
+        <div class="time-box">
+          <h2 id="minutes">00</h2>
+          <p>Minutes</p>
+        </div>
+
+        <div class="time-box">
+          <h2 id="seconds">00</h2>
+          <p>Seconds</p>
+        </div>
+
+      </div>
+
     </div>
 
-    <!-- Main Message -->
-    <div class="message-box">
-      ✨ Wishing you a day filled with happiness,
-      laughter, love and unforgettable memories 💕
-      <br><br>
+    <!-- Surprise -->
+    <div id="surprise">
 
-      May your smile always stay beautiful and your dreams turn into reality 🌸
-      <br><br>
+      <div class="cake">🎂</div>
 
-      <span class="highlight">
-        You are truly special 💖
-      </span>
+      <h1>Happy Birthday Keerthana 💖</h1>
+
+      <div class="typing-text">
+        <span id="text"></span>
+        <span class="cursor">|</span>
+      </div>
+
+      <div class="message-box">
+
+        ✨ Wishing you endless happiness,
+        beautiful memories and lots of smiles 💕
+
+        <br><br>
+
+        May your dreams become reality
+        and your heart always stay happy 🌸
+
+        <br><br>
+
+        <span class="highlight">
+          You are truly special 💖
+        </span>
+
+      </div>
+
     </div>
 
   </div>
 
   <script>
 
-    // ===============================
+    // ======================================
+    // Birthday Countdown
+    // ======================================
+
+    // SET YOUR DATE HERE
+    const birthday =
+      new Date("May 31, 2026 00:00:00").getTime();
+
+    const countdown = setInterval(() => {
+
+      const now = new Date().getTime();
+
+      const distance = birthday - now;
+
+      // Time Calculations
+
+      const days =
+        Math.floor(distance / (1000 * 60 * 60 * 24));
+
+      const hours =
+        Math.floor(
+          (distance % (1000 * 60 * 60 * 24))
+          / (1000 * 60 * 60)
+        );
+
+      const minutes =
+        Math.floor(
+          (distance % (1000 * 60 * 60))
+          / (1000 * 60)
+        );
+
+      const seconds =
+        Math.floor(
+          (distance % (1000 * 60))
+          / 1000
+        );
+
+      // Display Countdown
+
+      document.getElementById("days").innerHTML = days;
+      document.getElementById("hours").innerHTML = hours;
+      document.getElementById("minutes").innerHTML = minutes;
+      document.getElementById("seconds").innerHTML = seconds;
+
+      // Birthday Time Reached
+
+      if(distance < 0){
+
+        clearInterval(countdown);
+
+        // Hide Countdown
+        document.getElementById("countdown-section")
+          .style.display = "none";
+
+        // Show Surprise
+        document.getElementById("surprise")
+          .style.display = "block";
+
+        // Start Effects
+        startTyping();
+        startHearts();
+        startFireworks();
+
+        // Auto Music
+        document.getElementById("bgMusic").play();
+
+      }
+
+    },1000);
+
+    // ======================================
     // Typing Animation
-    // ===============================
+    // ======================================
 
     const message =
       "Today is your special day ✨ May your life always shine with happiness, love and success 🎉";
 
     let index = 0;
 
-    function typeText(){
+    function startTyping(){
 
-      if(index < message.length){
+      function type(){
 
-        document.getElementById("text").innerHTML += message.charAt(index);
+        if(index < message.length){
 
-        index++;
+          document.getElementById("text")
+            .innerHTML += message.charAt(index);
 
-        setTimeout(typeText, 55);
+          index++;
+
+          setTimeout(type,55);
+        }
       }
+
+      type();
     }
 
-    typeText();
-
-
-    // ===============================
-    // Fireworks Effect
-    // ===============================
-
-    function createFirework(x, y){
-
-      const colors = [
-        "#ffffff",
-        "#ffe066",
-        "#ff85a2",
-        "#ffd6e7",
-        "#fff6a9"
-      ];
-
-      for(let i=0; i<35; i++){
-
-        const firework = document.createElement("div");
-
-        firework.classList.add("firework");
-
-        firework.style.left = x + "px";
-        firework.style.top = y + "px";
-
-        firework.style.background =
-          colors[Math.floor(Math.random() * colors.length)];
-
-        const angle = Math.random() * 2 * Math.PI;
-        const radius = Math.random() * 140;
-
-        const moveX = Math.cos(angle) * radius;
-        const moveY = Math.sin(angle) * radius;
-
-        firework.style.setProperty("--x", moveX);
-        firework.style.setProperty("--y", moveY);
-
-        document.body.appendChild(firework);
-
-        setTimeout(() => {
-          firework.remove();
-        }, 1000);
-      }
-    }
-
-    // Auto Fireworks
-    setInterval(() => {
-
-      const x = Math.random() * window.innerWidth;
-      const y = Math.random() * window.innerHeight * 0.6;
-
-      createFirework(x, y);
-
-    }, 900);
-
-
-    // ===============================
+    // ======================================
     // Floating Hearts
-    // ===============================
+    // ======================================
 
     function createHeart(){
 
@@ -343,7 +498,8 @@
 
       heart.innerHTML = "💖";
 
-      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.left =
+        Math.random() * 100 + "vw";
 
       heart.style.fontSize =
         Math.random() * 20 + 15 + "px";
@@ -355,19 +511,92 @@
 
       setTimeout(() => {
         heart.remove();
-      }, 7000);
+      },7000);
     }
 
-    setInterval(createHeart, 350);
+    function startHearts(){
 
+      setInterval(createHeart,350);
+    }
 
-    // ===============================
+    // ======================================
+    // Fireworks
+    // ======================================
+
+    function createFirework(x,y){
+
+      const colors = [
+        "#ffffff",
+        "#ffe066",
+        "#ff85a2",
+        "#ffd6e7",
+        "#fff6a9"
+      ];
+
+      for(let i=0;i<35;i++){
+
+        const firework =
+          document.createElement("div");
+
+        firework.classList.add("firework");
+
+        firework.style.left = x + "px";
+        firework.style.top = y + "px";
+
+        firework.style.background =
+          colors[
+            Math.floor(
+              Math.random() * colors.length
+            )
+          ];
+
+        const angle =
+          Math.random() * 2 * Math.PI;
+
+        const radius =
+          Math.random() * 140;
+
+        const moveX =
+          Math.cos(angle) * radius;
+
+        const moveY =
+          Math.sin(angle) * radius;
+
+        firework.style.setProperty("--x",moveX);
+        firework.style.setProperty("--y",moveY);
+
+        document.body.appendChild(firework);
+
+        setTimeout(() => {
+          firework.remove();
+        },1000);
+      }
+    }
+
+    function startFireworks(){
+
+      setInterval(() => {
+
+        const x =
+          Math.random() * window.innerWidth;
+
+        const y =
+          Math.random() * window.innerHeight * 0.6;
+
+        createFirework(x,y);
+
+      },900);
+    }
+
     // Click Fireworks
-    // ===============================
 
-    document.addEventListener("click", (e) => {
+    document.addEventListener("click",(e)=>{
 
-      createFirework(e.clientX, e.clientY);
+      if(document.getElementById("surprise")
+        .style.display === "block"){
+
+        createFirework(e.clientX,e.clientY);
+      }
 
     });
 
