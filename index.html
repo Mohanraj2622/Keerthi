@@ -29,7 +29,7 @@
       padding:15px;
     }
 
-    /* Animated Background Glow */
+    /* Background Glow */
 
     .bg-circle{
       position:absolute;
@@ -81,46 +81,9 @@
       overflow:hidden;
     }
 
-    /* Countdown */
-
-    #countdown-section h1{
-      color:white;
-      font-size:clamp(2rem,5vw,4rem);
-      margin-bottom:20px;
-      text-shadow:0 0 20px rgba(255,255,255,0.4);
-    }
-
-    .countdown{
-      display:flex;
-      justify-content:center;
-      gap:15px;
-      flex-wrap:wrap;
-      margin-top:30px;
-    }
-
-    .time-box{
-      width:130px;
-      padding:25px 10px;
-      border-radius:25px;
-      background:rgba(255,255,255,0.15);
-      box-shadow:0 5px 25px rgba(0,0,0,0.15);
-      color:white;
-    }
-
-    .time-box h2{
-      font-size:3rem;
-      margin-bottom:5px;
-    }
-
-    .time-box p{
-      font-size:1rem;
-      letter-spacing:1px;
-    }
-
     /* Surprise Section */
 
     #surprise{
-      display:none;
       animation:fadeIn 1.5s ease;
     }
 
@@ -205,12 +168,14 @@
     }
 
     @keyframes explode{
+
       0%{
         transform:translate(0,0) scale(1);
         opacity:1;
       }
 
       100%{
+
         transform:
         translate(
           calc(var(--x) * 1px),
@@ -222,7 +187,7 @@
       }
     }
 
-    /* Hearts */
+    /* Floating Hearts */
 
     .heart{
       position:absolute;
@@ -234,6 +199,7 @@
     }
 
     @keyframes floatHeart{
+
       from{
         transform:translateY(0) scale(0.8);
       }
@@ -252,15 +218,6 @@
         padding:30px 18px;
       }
 
-      .time-box{
-        width:100px;
-        padding:20px 8px;
-      }
-
-      .time-box h2{
-        font-size:2.2rem;
-      }
-
       .cake{
         font-size:70px;
       }
@@ -274,24 +231,6 @@
 
       .container{
         padding:25px 15px;
-      }
-
-      .countdown{
-        gap:10px;
-      }
-
-      .time-box{
-        width:80px;
-        padding:15px 5px;
-        border-radius:18px;
-      }
-
-      .time-box h2{
-        font-size:1.8rem;
-      }
-
-      .time-box p{
-        font-size:0.8rem;
       }
 
       .cake{
@@ -313,47 +252,15 @@
   <div class="bg-circle circle2"></div>
 
   <!-- Background Music -->
-  <!-- Replace music.mp3 with your song -->
-  <audio id="bgMusic" loop>
+  <!-- Put your song file in same folder -->
+  <audio id="bgMusic" loop autoplay>
     <source src="ReelAudio-91967.mp3" type="audio/mp3">
   </audio>
 
   <div class="container">
 
-    <!-- Countdown -->
-    <div id="countdown-section">
+    <!-- Surprise Section -->
 
-      <h1>
-        🎉 Countdown For Keerthana's Birthday 🎂
-      </h1>
-
-      <div class="countdown">
-
-        <div class="time-box">
-          <h2 id="days">00</h2>
-          <p>Days</p>
-        </div>
-
-        <div class="time-box">
-          <h2 id="hours">00</h2>
-          <p>Hours</p>
-        </div>
-
-        <div class="time-box">
-          <h2 id="minutes">00</h2>
-          <p>Minutes</p>
-        </div>
-
-        <div class="time-box">
-          <h2 id="seconds">00</h2>
-          <p>Seconds</p>
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- Surprise -->
     <div id="surprise">
 
       <div class="cake">🎂</div>
@@ -390,74 +297,32 @@
   <script>
 
     // ======================================
-    // Birthday Countdown
+    // Auto Music Fallback
     // ======================================
 
-    // SET YOUR DATE HERE
-    const birthday =
-      new Date("May 31, 2026 00:00:00").getTime();
+    const music =
+      document.getElementById("bgMusic");
 
-    const countdown = setInterval(() => {
+    // Try autoplay
 
-      const now = new Date().getTime();
+    window.addEventListener("load", () => {
 
-      const distance = birthday - now;
+      music.play().catch(() => {
 
-      // Time Calculations
+        console.log("Autoplay blocked");
 
-      const days =
-        Math.floor(distance / (1000 * 60 * 60 * 24));
+      });
 
-      const hours =
-        Math.floor(
-          (distance % (1000 * 60 * 60 * 24))
-          / (1000 * 60 * 60)
-        );
+    });
 
-      const minutes =
-        Math.floor(
-          (distance % (1000 * 60 * 60))
-          / (1000 * 60)
-        );
+    // Mobile fallback
 
-      const seconds =
-        Math.floor(
-          (distance % (1000 * 60))
-          / 1000
-        );
+    document.body.addEventListener("click", () => {
 
-      // Display Countdown
+      music.play();
 
-      document.getElementById("days").innerHTML = days;
-      document.getElementById("hours").innerHTML = hours;
-      document.getElementById("minutes").innerHTML = minutes;
-      document.getElementById("seconds").innerHTML = seconds;
+    }, { once:true });
 
-      // Birthday Time Reached
-
-      if(distance < 0){
-
-        clearInterval(countdown);
-
-        // Hide Countdown
-        document.getElementById("countdown-section")
-          .style.display = "none";
-
-        // Show Surprise
-        document.getElementById("surprise")
-          .style.display = "block";
-
-        // Start Effects
-        startTyping();
-        startHearts();
-        startFireworks();
-
-        // Auto Music
-        document.getElementById("bgMusic").play();
-
-      }
-
-    },1000);
 
     // ======================================
     // Typing Animation
@@ -486,13 +351,17 @@
       type();
     }
 
+    startTyping();
+
+
     // ======================================
     // Floating Hearts
     // ======================================
 
     function createHeart(){
 
-      const heart = document.createElement("div");
+      const heart =
+        document.createElement("div");
 
       heart.classList.add("heart");
 
@@ -510,14 +379,14 @@
       document.body.appendChild(heart);
 
       setTimeout(() => {
+
         heart.remove();
+
       },7000);
     }
 
-    function startHearts(){
+    setInterval(createHeart,350);
 
-      setInterval(createHeart,350);
-    }
 
     // ======================================
     // Fireworks
@@ -568,35 +437,32 @@
         document.body.appendChild(firework);
 
         setTimeout(() => {
+
           firework.remove();
+
         },1000);
       }
     }
 
-    function startFireworks(){
+    // Auto Fireworks
 
-      setInterval(() => {
+    setInterval(() => {
 
-        const x =
-          Math.random() * window.innerWidth;
+      const x =
+        Math.random() * window.innerWidth;
 
-        const y =
-          Math.random() * window.innerHeight * 0.6;
+      const y =
+        Math.random() * window.innerHeight * 0.6;
 
-        createFirework(x,y);
+      createFirework(x,y);
 
-      },900);
-    }
+    },900);
 
     // Click Fireworks
 
     document.addEventListener("click",(e)=>{
 
-      if(document.getElementById("surprise")
-        .style.display === "block"){
-
-        createFirework(e.clientX,e.clientY);
-      }
+      createFirework(e.clientX,e.clientY);
 
     });
 
